@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Pedidos Agua API",
+    "_postman_id": "11111111-2222-3333-4444-555555555555",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@pedidos.local\",\n  \"password\": \"Admin12345!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get New Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/orders?status=NEW"
+      }
+    },
+    {
+      "name": "Deliver Order",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/orders/1/deliver"
+      }
+    },
+    {
+      "name": "Get Flavors",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/flavors"
+      }
+    },
+    {
+      "name": "WhatsApp Verify",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/webhooks/whatsapp?hub.mode=subscribe&hub.verify_token=verify-token&hub.challenge=123456"
+      }
+    },
+    {
+      "name": "Get Messaging Configs",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/messaging-configs"
+      }
+    },
+    {
+      "name": "Update WhatsApp Config",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/messaging-configs/WHATSAPP",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"enabled\": true,\n  \"whatsappVerifyToken\": \"verify-token-seguro\",\n  \"whatsappApiVersion\": \"v20.0\",\n  \"whatsappAccessToken\": \"EAAG...\",\n  \"whatsappPhoneNumberId\": \"123456789012345\",\n  \"whatsappBusinessAccountId\": \"987654321098765\",\n  \"telegramBotToken\": null,\n  \"telegramWebhookSecret\": null\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Telegram Config",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/messaging-configs/TELEGRAM",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"enabled\": true,\n  \"whatsappVerifyToken\": null,\n  \"whatsappApiVersion\": null,\n  \"whatsappAccessToken\": null,\n  \"whatsappPhoneNumberId\": null,\n  \"whatsappBusinessAccountId\": null,\n  \"telegramBotToken\": \"1234567890:AA...\",\n  \"telegramWebhookSecret\": \"telegram-secret\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Telegram Bot Info",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/telegram/bot-info"
+      }
+    },
+    {
+      "name": "Get Telegram Webhook Info",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/telegram/webhook-info"
+      }
+    },
+    {
+      "name": "Generate Telegram Webhook Secret",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/telegram/generate-webhook-secret"
+      }
+    },
+    {
+      "name": "Register Telegram Webhook",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/telegram/register-webhook",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"publicBaseUrl\": \"https://tu-dominio-publico.com\"\n}"
+        }
+      }
+    }
+  ]
+}

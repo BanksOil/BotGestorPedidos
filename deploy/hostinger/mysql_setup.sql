@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS db_orders
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'pedidos_user'@'localhost'
+  IDENTIFIED BY 'CAMBIA_ESTA_PASSWORD_MYSQL';
+
+GRANT ALL PRIVILEGES ON db_orders.* TO 'pedidos_user'@'localhost';
+FLUSH PRIVILEGES;

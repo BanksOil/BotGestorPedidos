@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.gradle/
+build/
+target/
+local.properties
+.idea/
+*.iml
+backend/.env
+android-app/.idea/
+android-app/app/google-services.json
+android-app/keystore.properties
+android-app/*.jks
+android-app/*.keystore
+tmp/pdfs/rendered/
+output/pdf/
+ChatGPT Image *.png

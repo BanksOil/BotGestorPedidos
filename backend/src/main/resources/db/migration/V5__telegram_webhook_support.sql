@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS processed_telegram_updates (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    telegram_update_id BIGINT NOT NULL UNIQUE,
+    received_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

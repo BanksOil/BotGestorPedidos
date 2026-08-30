@@ -1,0 +1,18 @@
+[Unit]
+Description=Pedidos Backend Spring Boot
+After=network.target mysql.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=pedidos
+Group=pedidos
+WorkingDirectory=/opt/pedidos-backend/current
+EnvironmentFile=/opt/pedidos-backend/shared/backend.env
+ExecStart=/usr/bin/java -jar /opt/pedidos-backend/current/backend.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

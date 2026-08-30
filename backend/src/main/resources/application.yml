@@ -1,0 +1,48 @@
+server:
+  port: ${PORT:3000}
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/db_orders?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:1234}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  jackson:
+    time-zone: UTC
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  jwt-secret: ${JWT_SECRET_BASE64:VGhpc0lzQVNlY3JldEtleUZvclByb2plY3RPbmx5MTIzNDU2Nzg5MDEyMzQ1Njc4OTA=}
+  jwt-expiration: ${JWT_EXPIRATION:PT168H}
+  admin-name: ${ADMIN_NAME:Administrador}
+  admin-email: ${ADMIN_EMAIL:admin@pedidos.local}
+  admin-password: ${ADMIN_PASSWORD:Admin12345!}
+  conversation-session-ttl: ${CONVERSATION_SESSION_TTL:PT30M}
+  mock-notifications: ${ENABLE_MOCK_NOTIFICATIONS:true}
+  fcm-service-account-file: ${FCM_SERVICE_ACCOUNT_FILE:}
+  fcm-project-id: ${FCM_PROJECT_ID:}
+  fcm-client-email: ${FCM_CLIENT_EMAIL:}
+  fcm-private-key: ${FCM_PRIVATE_KEY:}
+  routing-enabled: ${ENABLE_ROUTE_OPTIMIZATION:true}
+  routing-base-url: ${ROUTING_BASE_URL:https://router.project-osrm.org}
+  routing-profile: ${ROUTING_PROFILE:driving}
+  routing-user-agent: ${ROUTING_USER_AGENT:PedidosBackend/1.0}
